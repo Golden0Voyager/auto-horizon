@@ -3,7 +3,7 @@
 import asyncio
 import json
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
@@ -12,7 +12,7 @@ from src.scrapers import twitter_playwright
 from src.scrapers.base import FetchResult
 from src.scrapers.twitter_playwright import _load_valid_cookie_sets
 
-SINCE = datetime(2026, 11, 1, tzinfo=timezone.utc)
+SINCE = datetime(2026, 11, 1, tzinfo=UTC)
 
 
 def test_invalid_cookie_file_does_not_block_later_valid_file(tmp_path):

@@ -115,6 +115,7 @@ def test_concurrent_extract_calls_across_instances_are_serialized(monkeypatch):
     import time
 
     import trafilatura
+
     import src.extractors.trafilatura as module
 
     current = 0
@@ -158,6 +159,7 @@ def test_extract_releases_lock_after_exception(monkeypatch):
     import threading
 
     import trafilatura
+
     import src.extractors.trafilatura as module
 
     # Isolate a possible leaked-lock failure from subsequent tests.
@@ -186,6 +188,7 @@ def test_extract_releases_lock_after_exception(monkeypatch):
 
 def test_concurrent_real_extract_returns_text(monkeypatch):
     import trafilatura
+
     import src.extractors.trafilatura as module
 
     paragraphs = "".join(

@@ -1,5 +1,5 @@
 import asyncio
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import httpx
 
@@ -14,7 +14,7 @@ def _fetch_events(events):
         )) as client:
             source = GitHubSourceConfig(type="user_events", username="torvalds")
             scraper = GitHubScraper([source], client)
-            return await scraper.fetch(datetime(2026, 11, 1, tzinfo=timezone.utc))
+            return await scraper.fetch(datetime(2026, 11, 1, tzinfo=UTC))
 
     return asyncio.run(run())
 
