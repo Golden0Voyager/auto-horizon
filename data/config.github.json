@@ -34,6 +34,10 @@
         "threshold": 6.5,
         "topic_dedup": true
       },
+      "china-news": {
+        "threshold": 6.5,
+        "topic_dedup": true
+      },
       "science-news": {
         "threshold": 6.5,
         "topic_dedup": true
@@ -288,6 +292,30 @@
         "enabled": true,
         "category": "sports",
         "profile": "culture-news"
+      },
+      // China domestic
+      {
+        "name": "中新网国内",
+        "url": "https://www.chinanews.com.cn/rss/china.xml",
+        "enabled": true,
+        "category": "china",
+        "profile": "china-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "中新网财经",
+        "url": "https://www.chinanews.com.cn/rss/finance.xml",
+        "enabled": true,
+        "category": "finance",
+        "profile": "finance-news",
+        "content_extractor": "trafilatura"
+      },
+      {
+        "name": "SCMP China",
+        "url": "https://www.scmp.com/rss/4/feed",
+        "enabled": true,
+        "category": "china",
+        "profile": "china-news"
       }
     ],
     "reddit": {
@@ -347,6 +375,11 @@
         "limit": 6,
         "categories": ["world-news"]
       },
+      "china": {
+        "name": "国内",
+        "limit": 6,
+        "categories": ["china-news"]
+      },
       "science": {
         "name": "科学健康",
         "limit": 6,
@@ -368,6 +401,7 @@
     "profile_order": [
       "tech-news",
       "world-news",
+      "china-news",
       "science-news",
       "tech-blog",
       "finance-news",

@@ -22,6 +22,7 @@ rather than process the item with all of them.
 | `tech-blog` | Engineering deep dives, tutorials, investigations, and retrospectives | Background, solution, and takeaways |
 | `finance-news` | Markets, macroeconomics, company finance, and economically material policy | Summary and background; direct impact when useful |
 | `world-news` | Geopolitics, diplomacy, conflict, security, elections, and governance | Concrete changes and necessary background, with direct impact and community discussion when useful |
+| `china-news` | Mainland China domestic politics, policy, governance, and society | Concrete policy changes with effective dates and affected groups; impact when useful |
 | `science-news` | Peer-reviewed findings, medicine and public health, environment, space, and basic science | Concrete evidence with effect sizes and study context; direct impact when useful |
 | `culture-news` | Arts, entertainment, society, and sports developments with wider significance | Concrete changes and necessary background, with impact and community discussion when useful |
 | `ai-creator` | AI developments with potential for content creation | Summary; timely hooks, content angles, and community discussion when useful |
