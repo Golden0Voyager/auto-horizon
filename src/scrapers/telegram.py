@@ -10,6 +10,7 @@ from urllib.parse import urlsplit
 
 import httpx
 from bs4 import BeautifulSoup
+from pydantic import HttpUrl
 
 from ..models import ContentItem, SourceType, TelegramChannelConfig, TelegramConfig
 from .base import BaseScraper, FetchResult
@@ -157,7 +158,7 @@ class TelegramScraper(BaseScraper):
             id=self._generate_id("telegram", channel, msg_id),
             source_type=SourceType.TELEGRAM,
             title=title,
-            url=canonical_url,
+            url=HttpUrl(canonical_url),
             content=text,
             author=channel,
             published_at=published_at,

@@ -62,6 +62,9 @@ def main() -> None:
             from ..ai.chatgpt import ChatGPTClient
             client = ChatGPTClient(AIConfig(
                 provider=AIProvider.OPENAI_CHATGPT, model=args.model, chatgpt_account=args.account,
+                # ChatGPT uses OAuth; AIConfig.default_chatgpt_credentials sets this to ""
+                # at runtime, but mypy cannot see model validators.
+                api_key_env="",
             ), auth=auth)
 
             async def check():

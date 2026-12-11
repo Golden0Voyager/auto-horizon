@@ -9,6 +9,7 @@ from html import unescape
 
 import httpx
 from dateutil.parser import isoparse
+from pydantic import HttpUrl
 
 from ..models import ContentItem, SourceType, TwitterConfig
 from .base import BaseScraper, FetchResult
@@ -328,7 +329,7 @@ class TwitterScraper(BaseScraper[TwitterConfig]):
                 id=self._generate_id(SourceType.TWITTER.value, "tweet", numeric_id),
                 source_type=SourceType.TWITTER,
                 title=f"@{screen_name}: {title_body}",
-                url=url,
+                url=HttpUrl(url),
                 content=text,
                 author=author,
                 published_at=published_at,

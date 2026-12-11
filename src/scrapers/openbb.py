@@ -32,7 +32,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 import httpx
-from pydantic import ValidationError
+from pydantic import HttpUrl, ValidationError
 
 from ..models import ContentItem, OpenBBConfig, OpenBBWatchlist, SourceType
 from .base import BaseScraper, FetchResult
@@ -178,7 +178,7 @@ class OpenBBScraper(BaseScraper):
                 id=self._generate_id("openbb", "news", native_id),
                 source_type=self.SOURCE_TYPE,
                 title=title,
-                url=url,
+                url=HttpUrl(url),
                 content=body,
                 author=author or (symbols[0] if symbols else None),
                 published_at=published,

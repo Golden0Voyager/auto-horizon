@@ -231,7 +231,7 @@ class AnthropicClient(AIClient):
         extra_body = {"temperature": temperature, **(self.config.extra_body or {})}
         if not self._supports_temperature:
             extra_body.pop("temperature", None)
-        request_kwargs = {
+        request_kwargs: dict[str, Any] = {
             "model": self.model,
             "max_tokens": max_tokens,
             "system": system,

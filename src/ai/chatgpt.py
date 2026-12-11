@@ -85,12 +85,12 @@ class ChatGPTClient(AIClient):
             raise RuntimeError("ChatGPT connection failed; partial output was discarded.") from None
         except APIError as exc:
             # The SDK raises APIError for SSE error objects as well as HTTP errors.
-            error = api_error(
+            provider_error = api_error(
                 exc.body, getattr(exc, "status_code", None), getattr(exc, "request_id", None) or request_id,
             )
-            if isinstance(error, AIProviderUnavailableError):
-                self._blocked = error
-            raise error from None
+            if isinstance(provider_error, AIProviderUnavailableError):
+                self._blocked = provider_error
+            raise provider_error from None
         except AIProviderUnavailableError as exc:
             self._blocked = exc
             raise
