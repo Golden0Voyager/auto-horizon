@@ -25,6 +25,8 @@ try:
 except ImportError:
     PLAYWRIGHT_AVAILABLE = False
     Stealth = None  # type: ignore[misc,assignment]
+    # Keep the name bound so tests can monkeypatch it without Playwright installed.
+    async_playwright = None  # type: ignore[assignment]
 
 
 def _get_proxy() -> str:
