@@ -6,6 +6,7 @@ import argparse
 import asyncio
 import json
 import sys
+from typing import Any
 
 from ..ai.chatgpt_auth import MANAGE_USAGE_URL, ChatGPTAuth
 from ..models import AIConfig, AIProvider
@@ -34,7 +35,7 @@ def main() -> None:
             print(json.dumps(auth.initialize(), indent=2))
         elif args.command == "login":
             print("Continue with ChatGPT in your browser.")
-            kwargs = {"open_browser": lambda url: False} if args.no_browser else {}
+            kwargs: dict[str, Any] = {"open_browser": lambda url: False} if args.no_browser else {}
             session = auth.sign_in(
                 args.account, new_account=args.new_account, enable_plan=args.enable_plan, **kwargs,
             )

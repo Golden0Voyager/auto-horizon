@@ -529,7 +529,7 @@ class AzureOpenAIClient(AIClient):
             if use_max_completion_tokens
             else {"max_tokens": max_tokens}
         )
-        extra_kwargs = {}
+        extra_kwargs: dict[str, Any] = {}
         if include_temperature:
             extra_kwargs["temperature"] = temperature
         if self.config.extra_body:

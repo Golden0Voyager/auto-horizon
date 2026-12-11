@@ -125,7 +125,7 @@ class RSSScraper(BaseScraper):
             str(source.url),
         )
         for attempt in range(RATE_LIMIT_RETRIES + 1):
-            response = await self.client.get(
+            response = await self.http.get(
                 feed_url,
                 follow_redirects=True,
                 headers={"User-Agent": RSS_USER_AGENT},

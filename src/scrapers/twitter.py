@@ -20,7 +20,7 @@ _POLL_INTERVAL = 3.0
 _MAX_WAIT = 180
 
 
-class TwitterScraper(BaseScraper):
+class TwitterScraper(BaseScraper[TwitterConfig]):
     """Fetch tweets via the Apify altimis/scweet actor."""
 
     def __init__(self, config: TwitterConfig, http_client: httpx.AsyncClient):
@@ -101,7 +101,7 @@ class TwitterScraper(BaseScraper):
     ) -> tuple[str | None, str | None]:
         url = f"{_APIFY_BASE}/acts/{self.config.actor_id}/runs?token={token}"
         try:
-            resp = await self.client.post(url, json=payload, timeout=30.0)
+            resp = await self.http.post(url, json=payload, timeout=30.0)
             resp.raise_for_status()
             data = resp.json()["data"]
             run_id = data["id"]
@@ -130,7 +130,7 @@ class TwitterScraper(BaseScraper):
         while (remaining := deadline - time.monotonic()) > 0:
             try:
                 async with asyncio.timeout(remaining):
-                    resp = await self.client.get(url, timeout=min(10.0, remaining))
+                    resp = await self.http.get(url, timeout=min(10.0, remaining))
                 if time.monotonic() >= deadline:
                     break
                 resp.raise_for_status()
@@ -151,7 +151,7 @@ class TwitterScraper(BaseScraper):
     async def _fetch_dataset(self, token: str, dataset_id: str) -> list:
         url = f"{_APIFY_BASE}/datasets/{dataset_id}/items?token={token}"
         try:
-            resp = await self.client.get(url, timeout=30.0)
+            resp = await self.http.get(url, timeout=30.0)
             resp.raise_for_status()
             rows = resp.json()
             if not isinstance(rows, list):

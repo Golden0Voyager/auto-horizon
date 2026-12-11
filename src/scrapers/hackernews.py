@@ -65,7 +65,7 @@ class HackerNewsScraper(BaseScraper):
         return [self._parse_story(story, comments)]
 
     async def _fetch_story(self, story_id: int) -> dict | None:
-        response = await self.client.get(f"{self.base_url}/item/{story_id}.json")
+        response = await self.http.get(f"{self.base_url}/item/{story_id}.json")
         response.raise_for_status()
         return response.json()
 

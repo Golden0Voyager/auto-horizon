@@ -80,7 +80,7 @@ class GitHubScraper(BaseScraper):
         url = f"{self.base_url}/users/{source.username}/events/public"
         items = []
 
-        response = await self.client.get(url, headers=self._get_headers(), follow_redirects=True)
+        response = await self.http.get(url, headers=self._get_headers(), follow_redirects=True)
         response.raise_for_status()
         events = response.json()
 
@@ -183,7 +183,7 @@ class GitHubScraper(BaseScraper):
         url = f"{self.base_url}/repos/{owner}/{repo}/releases"
         items = []
 
-        response = await self.client.get(url, headers=self._get_headers(), follow_redirects=True)
+        response = await self.http.get(url, headers=self._get_headers(), follow_redirects=True)
         response.raise_for_status()
         releases = response.json()
 

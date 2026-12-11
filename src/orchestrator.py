@@ -727,7 +727,8 @@ class HorizonOrchestrator:
             return items
 
         def score_of(idx: int) -> float:
-            analysis = items[idx].processing.analysis if items[idx].processing else None
+            processing = items[idx].processing
+            analysis = processing.analysis if processing else None
             return analysis.score if analysis and analysis.score is not None else float("-inf")
 
         # Keep valid indices only; groups that share an item describe one topic
@@ -989,19 +990,19 @@ class HorizonOrchestrator:
 
         for item in sorted_items:
             if digest.group_by == "profile":
-                category = (
+                item_category = (
                     item.processing.classification.profile if item.processing else None
                 )
             else:
-                category = item.metadata.get("category")
+                item_category = item.metadata.get("category")
             group_key = (
-                category_to_group.get(category, default_group)
-                if isinstance(category, str)
+                category_to_group.get(item_category, default_group)
+                if isinstance(item_category, str)
                 else default_group
             )
 
             if group_key in groups:
-                limit = groups[group_key].limit
+                limit: int | None = groups[group_key].limit
             else:
                 group_key = default_group
 

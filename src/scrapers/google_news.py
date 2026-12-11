@@ -93,7 +93,7 @@ class GoogleNewsScraper(BaseScraper):
             "ceid": ceid,
         }
 
-        response = await self.client.get(
+        response = await self.http.get(
             self.BASE_URL, params=params, follow_redirects=True
         )
         response.raise_for_status()

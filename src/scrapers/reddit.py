@@ -137,7 +137,7 @@ class RedditScraper(BaseScraper):
     ) -> list[ContentItem]:
         rss_url = f"{REDDIT_BASE}/r/{cfg.subreddit}/{cfg.sort}/.rss"
 
-        response = await self.client.get(
+        response = await self.http.get(
             rss_url,
             headers={
                 **REDDIT_HEADERS,
@@ -577,14 +577,14 @@ class RedditScraper(BaseScraper):
         return "\n\n".join(parts)
 
     async def _reddit_get(self, url: str, params: dict) -> Any | None:
-        response = await self.client.get(
+        response = await self.http.get(
             url, params=params, headers=REDDIT_HEADERS, follow_redirects=True,
         )
         if response.status_code == 429:
             retry_after = _retry_after_seconds(response.headers.get("Retry-After"))
             logger.warning("Reddit rate limited, retrying after %ds", retry_after)
             await asyncio.sleep(retry_after)
-            response = await self.client.get(
+            response = await self.http.get(
                 url, params=params, headers=REDDIT_HEADERS, follow_redirects=True,
             )
         if response.status_code == 403 and "/comments/" in url:

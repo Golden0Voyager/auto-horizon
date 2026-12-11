@@ -4,11 +4,13 @@ from abc import ABC, abstractmethod
 from collections.abc import Awaitable
 from dataclasses import dataclass, field
 from datetime import datetime
-from typing import Literal
+from typing import Generic, Literal, TypeVar
 
 import httpx
 
 from ..models import ContentItem
+
+ConfigT = TypeVar("ConfigT")
 
 
 @dataclass
@@ -39,10 +41,15 @@ class FetchResult:
             self.successful += 1
 
 
-class BaseScraper(ABC):
-    """Abstract base class for all scrapers."""
+class BaseScraper(ABC, Generic[ConfigT]):  # noqa: UP046 - PEP 695 syntax needs 3.12; requires-python is >=3.11.5
+    """Abstract base class for all scrapers.
 
-    def __init__(self, config: dict, http_client: httpx.AsyncClient | None = None):
+    ``ConfigT`` is the scraper-specific configuration type. Most scrapers pass
+    ``config.model_dump()`` and therefore use a plain ``dict``; others (e.g.
+    ``TwitterScraper``) keep the pydantic model and parameterize this class.
+    """
+
+    def __init__(self, config: ConfigT, http_client: httpx.AsyncClient | None = None):
         """Initialize scraper.
 
         Args:

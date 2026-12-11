@@ -67,7 +67,7 @@ class OSSInsightScraper(BaseScraper):
     async def _fetch_period(self, period: str, language: str) -> list[dict]:
         """Call OSS Insight API for one (period, language) combo."""
         params = {"period": period, "language": language}
-        response = await self.client.get(
+        response = await self.http.get(
             self.BASE_URL,
             params=params,
             headers={"Accept": "application/json", "User-Agent": "Horizon/1.0"},

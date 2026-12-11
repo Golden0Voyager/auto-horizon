@@ -95,7 +95,7 @@ class GDELTScraper(BaseScraper):
             params["startdatetime"] = since_utc.strftime("%Y%m%d%H%M%S")
             params["enddatetime"] = now_utc.strftime("%Y%m%d%H%M%S")
 
-        response = await self.client.get(
+        response = await self.http.get(
             self.BASE_URL, params=params, follow_redirects=True
         )
         response.raise_for_status()
