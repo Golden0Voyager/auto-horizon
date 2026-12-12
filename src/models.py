@@ -18,6 +18,8 @@ class SourceType(StrEnum):
     TELEGRAM = "telegram"
     TWITTER = "twitter"
     OPENBB = "openbb"
+    # Retired: OSS Insight shut down on 2026-12-04. Kept so previously stored
+    # items with source_type="ossinsight" still deserialize.
     OSSINSIGHT = "ossinsight"
     GDELT = "gdelt"
     GOOGLE_NEWS = "google_news"
@@ -39,10 +41,13 @@ SOURCE_REGISTRY = {
     SourceType.TELEGRAM.value: SourceDefinition("telegram", item_fields=("channels",)),
     SourceType.TWITTER.value: SourceDefinition("twitter", item_fields=("users", "keywords")),
     SourceType.OPENBB.value: SourceDefinition("openbb", item_fields=("watchlists",)),
-    SourceType.OSSINSIGHT.value: SourceDefinition("ossinsight"),
     SourceType.GDELT.value: SourceDefinition("gdelt"),
     SourceType.GOOGLE_NEWS.value: SourceDefinition("google_news"),
 }
+
+# Source types that no longer have a working scraper and are excluded from
+# SOURCE_REGISTRY. Their config sections are still accepted but ignored.
+RETIRED_SOURCE_TYPES = frozenset({SourceType.OSSINSIGHT.value})
 
 ProfileRoute = str | list[str] | None
 
@@ -147,6 +152,7 @@ class AIProvider(StrEnum):
     SILICONFLOW = "siliconflow"
     NVIDIA = "nvidia"
     SENSENOVA = "sensenova"
+    ATLASCLOUD = "atlascloud"
     OLLAMA = "ollama"
 
 
@@ -198,6 +204,11 @@ AI_PROVIDER_DEFAULTS: dict[AIProvider, dict[str, Any]] = {
         "model": "deepseek-chat",
         "api_key_env": "DEEPSEEK_API_KEY",
         "base_url": "https://api.deepseek.com",
+    },
+    AIProvider.ATLASCLOUD: {
+        "model": "deepseek-ai/deepseek-v4-flash",
+        "api_key_env": "ATLASCLOUD_API_KEY",
+        "base_url": "https://api.atlascloud.ai/v1",
     },
     AIProvider.OLLAMA: {
         "model": "llama3.1",
@@ -491,14 +502,12 @@ class OpenBBConfig(BaseModel):
 
 
 class OSSInsightConfig(BaseModel):
-    """OSS Insight trending repos source configuration.
+    """Deprecated OSS Insight source configuration.
 
-    Pulls top star-gain repositories from the OSS Insight public API and
-    emits them as ContentItems. Optional `keywords` filter limits results
-    to repos whose description, repo name, or collection names contain at
-    least one of the listed substrings (case-insensitive). Leave
-    `keywords` empty to ingest everything trending in the configured
-    languages.
+    OSS Insight shut down on 2026-12-04 and api.ossinsight.io now returns
+    410 Gone. This model is kept only so existing configs containing a
+    `sources.ossinsight` section still load; the section is ignored and a
+    warning is printed when `enabled` is true.
     """
 
     enabled: bool = False

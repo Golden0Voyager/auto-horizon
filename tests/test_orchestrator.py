@@ -36,7 +36,6 @@ from src.models import (
     ContentItem,
     DigestConfig,
     OpenBBConfig,
-    OSSInsightConfig,
     SourcesConfig,
     TwitterConfig,
 )
@@ -310,7 +309,6 @@ def test_fetch_all_sources_invokes_all_configured_scrapers(
     ]
     orchestrator.config.sources.twitter = TwitterConfig(enabled=True, users=["u"])
     orchestrator.config.sources.openbb = OpenBBConfig(enabled=False)
-    orchestrator.config.sources.ossinsight = OSSInsightConfig(enabled=True)
 
     fake_item = _build_item()
 
@@ -321,7 +319,6 @@ def test_fetch_all_sources_invokes_all_configured_scrapers(
         "RedditScraper": "src.orchestrator.RedditScraper",
         "TelegramScraper": "src.orchestrator.TelegramScraper",
         "TwitterScraper": "src.orchestrator.TwitterScraper",
-        "OSSInsightScraper": "src.orchestrator.OSSInsightScraper",
     }
     patches = []
     for class_name, target in target_modules.items():
@@ -345,8 +342,8 @@ def test_fetch_all_sources_invokes_all_configured_scrapers(
                 orchestrator.fetch_all_sources(datetime(2026, 1, 1, tzinfo=UTC))
             )
 
-    # 5 of 7 scrapers returned 1 item (github=[], reddit raised → 0), still counted.
-    assert len(items) == 5
+    # 4 of 6 scrapers returned 1 item (github=[], reddit raised → 0), still counted.
+    assert len(items) == 4
 
 
 # ---------------------------------------------------------------------------

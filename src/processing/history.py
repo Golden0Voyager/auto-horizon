@@ -26,7 +26,7 @@ _STOP_WORDS = {"a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "
 
 
 def _plain_text(text: str) -> str:
-    text = re.sub(r"\\([\\`*_{}\[\]<>()#+!|])", r"\1", text)
+    text = re.sub(r"\\([\\`*_{}\[\]<>()#+!|.-])", r"\1", text)
     return html.unescape(text).replace("`", "").strip()
 
 
