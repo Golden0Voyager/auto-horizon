@@ -5,6 +5,7 @@ import json
 from datetime import UTC, datetime, timedelta
 
 import httpx
+import pytest
 
 from src.models import TwitterConfig
 from src.scrapers.twitter import TwitterScraper
@@ -530,6 +531,38 @@ def test_playwright_browser_failure_is_reported(tmp_path, monkeypatch):
     result = asyncio.run(scraper.fetch(datetime.now(UTC)))
     assert result.status == "failure"
     assert result.failures["browser"] == "RuntimeError: browser missing"
+
+
+# ---------------------------------------------------------------------------
+# Layer 2 (nightly only) — real chromium smoke test
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.requires_playwright
+def test_chromium_launch_layer2_smoke():
+    """Launch a real chromium once and load about:blank.
+
+    The offline seam tests above mock the browser, so they cannot catch a
+    broken playwright install (e.g. browser executable version mismatch
+    after a playwright bump) — the exact failure class that makes every
+    real fetch fail while unit tests stay green. Excluded from the default
+    suite via addopts ``-m 'not requires_playwright'``; the nightly CI job
+    selects it explicitly after ``playwright install chromium``.
+    """
+    pytest.importorskip("playwright")
+    from playwright.async_api import async_playwright
+
+    async def _run() -> None:
+        async with async_playwright() as pw:
+            browser = await pw.chromium.launch()
+            try:
+                page = await browser.new_page()
+                await page.goto("about:blank")
+                assert await page.title() == ""
+            finally:
+                await browser.close()
+
+    asyncio.run(_run())
 
 
 # ---------------------------------------------------------------------------
