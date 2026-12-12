@@ -2,6 +2,7 @@
 
 import asyncio
 import os
+import re
 from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
@@ -30,7 +31,6 @@ from .scrapers.github import GitHubScraper
 from .scrapers.google_news import GoogleNewsScraper
 from .scrapers.hackernews import HackerNewsScraper
 from .scrapers.openbb import OpenBBScraper
-from .scrapers.ossinsight import OSSInsightScraper
 from .scrapers.reddit import RedditScraper
 from .scrapers.rss import RSSScraper
 from .scrapers.telegram import TelegramScraper
@@ -40,6 +40,25 @@ from .services.email import EmailManager
 from .services.webhook import WebhookNotifier
 from .services.wechat import WeChatNotifier
 from .storage.manager import StorageManager, safe_output_path
+
+_JEKYLL_ENDRAW_RE = re.compile(r"\{%-?\s*endraw\s*-?%\}", re.IGNORECASE)
+
+
+def _escape_jekyll_liquid(content: str) -> str:
+    """Wrap Markdown body in Liquid raw tags for GitHub Pages (Jekyll 3.x/4.x).
+
+    Neutralizes embedded ``{% endraw %}`` (including whitespace-control and
+    multiline variants) so untrusted titles or snippets cannot break out of
+    the raw block and execute Liquid tags.
+    """
+    if not content:
+        return content
+    escaped = _JEKYLL_ENDRAW_RE.sub(
+        lambda match: "{% endraw %}{{ '{%' }}" + match.group(0)[2:] + "{% raw %}",
+        content,
+    )
+    return "{% raw %}\n" + escaped + "\n{% endraw %}\n"
+
 
 _TRACKING_QUERY_PARAMETERS = {
     "_ga",
@@ -381,7 +400,7 @@ class HorizonOrchestrator:
                             summary_content = parts[1].strip()
 
                     with open(dest_path, "w", encoding="utf-8") as f:
-                        f.write(front_matter + summary_content)
+                        f.write(front_matter + _escape_jekyll_liquid(summary_content))
 
                     self.console.print(
                         f"{self.icons['document']} Copied {lang.upper()} summary "
@@ -521,10 +540,14 @@ class HorizonOrchestrator:
                 openbb_scraper = OpenBBScraper(self.config.sources.openbb, client)
                 tasks.append(self._fetch_with_progress("OpenBB", openbb_scraper, since))
 
-            # OSS Insight trending repos
+            # OSS Insight was shut down on 2026-12-04 (api.ossinsight.io returns 410 Gone).
+            # The config section is still accepted so existing configs keep loading.
             if self.config.sources.ossinsight and self.config.sources.ossinsight.enabled:
-                oss_scraper = OSSInsightScraper(self.config.sources.ossinsight, client)
-                tasks.append(self._fetch_with_progress("OSS Insight", oss_scraper, since))
+                self.console.print(
+                    f"[yellow]{self.icons['warning']} OSS Insight API was shut down on "
+                    "2026-12-04; skipping this source. Remove `sources.ossinsight` "
+                    "from your config to silence this warning.[/yellow]"
+                )
 
             # GDELT 2.0 DOC API (key-less global news)
             if self.config.sources.gdelt and self.config.sources.gdelt.enabled:

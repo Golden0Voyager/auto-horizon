@@ -152,8 +152,9 @@ class ContentAnalyzer:
             engagement_items.append(f"{meta['retweet_count']} retweets")
         if meta.get("reply_count"):
             engagement_items.append(f"{meta['reply_count']} replies")
-        if meta.get("views"):
-            engagement_items.append(f"{meta['views']} views")
+        view_count = meta.get("view_count") or meta.get("views")
+        if view_count:
+            engagement_items.append(f"{view_count} views")
         if meta.get("bookmarks"):
             engagement_items.append(f"{meta['bookmarks']} bookmarks")
         if meta.get("upvote_ratio"):

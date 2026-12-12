@@ -225,7 +225,7 @@ def test_hz_horizon_adapter_get_enabled_sources_covers_all_branches() -> None:
         assert src in enabled
 
 
-def test_hz_horizon_adapter_get_enabled_sources_ossinsight_only_adds_no_extra() -> None:
+def test_hz_horizon_adapter_get_enabled_sources_ossinsight_is_retired() -> None:
     cfg = Config.model_validate(
         {
             "ai": {
@@ -240,9 +240,9 @@ def test_hz_horizon_adapter_get_enabled_sources_ossinsight_only_adds_no_extra() 
                 "digest": {},
         }
     )
-    # OSSInsight participates in the same enabled-source gating as every
-    # other source in the merged (upstream) adapter semantics.
-    assert "ossinsight" in horizon_adapter.get_enabled_sources(cfg)
+    # OSS Insight was shut down upstream and its source type is retired, so an
+    # enabled config section must not surface it as an enabled source.
+    assert "ossinsight" not in horizon_adapter.get_enabled_sources(cfg)
 
 
 # ---------------------------------------------------------------------------
