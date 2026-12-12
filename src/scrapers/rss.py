@@ -13,6 +13,7 @@ from urllib.parse import urlsplit, urlunsplit
 
 import feedparser
 import httpx
+from pydantic import HttpUrl
 
 from ..extractors import ExtractorRegistry
 from ..models import ContentItem, RSSSourceConfig, SourceType
@@ -219,7 +220,7 @@ class RSSScraper(BaseScraper):
                     id=self._generate_id("rss", feed_id, entry_hash),
                     source_type=SourceType.RSS,
                     title=entry.get("title", "Untitled"),
-                    url=item_url,
+                    url=HttpUrl(item_url),
                     content=content,
                     author=entry.get("author", source.name),
                     published_at=published_at,
